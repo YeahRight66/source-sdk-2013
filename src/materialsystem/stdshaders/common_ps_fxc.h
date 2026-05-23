@@ -375,15 +375,10 @@ float4 FinalOutput( const float4 vShaderColor, float pixelFogFactor, const int i
 LPREVIEW_PS_OUT FinalOutput( const LPREVIEW_PS_OUT vShaderColor, float pixelFogFactor, const int iPIXELFOGTYPE, const int iTONEMAP_SCALE_TYPE )
 {
 	LPREVIEW_PS_OUT result;
-	result.color = FinalOutput( vShaderColor.color, pixelFogFactor, iPIXELFOGTYPE, iTONEMAP_SCALE_TYPE );
-	result.normal.rgb = SRGBOutput( vShaderColor.normal.rgb );
-	result.normal.a = vShaderColor.normal.a;
-
-	result.position.rgb = SRGBOutput( vShaderColor.position.rgb );
-	result.position.a = vShaderColor.position.a;
-
-	result.flags.rgb = SRGBOutput( vShaderColor.flags.rgb );	
-	result.flags.a = vShaderColor.flags.a;
+	result.color = vShaderColor.color;
+	result.normal = vShaderColor.normal;
+	result.position = vShaderColor.position;
+	result.flags = vShaderColor.flags;
 
 	return result;
 }

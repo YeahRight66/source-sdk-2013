@@ -66,6 +66,7 @@
 #define USE_MONITORS
 #endif
 #include "rendertexture.h"
+#include "deferred/deferred_renderer.h"
 #include "viewpostprocess.h"
 #include "viewdebug.h"
 
@@ -5520,13 +5521,19 @@ void CBaseWorldView::DrawExecute( float waterHeight, view_id_t viewID, float wat
 	pRenderContext.SafeRelease();
 
 	ERenderDepthMode DepthMode = DEPTH_MODE_NORMAL;
+	const bool bDeferredGBuffer = DeferredRendering_BeginGBuffer( *this, viewID );
 
 	if ( m_DrawFlags & DF_DRAW_ENTITITES )
 	{
 		DrawWorld( waterZAdjust );
 		DrawOpaqueRenderables( DepthMode );
 
-#ifdef TF_CLIENT_DLL
+		if ( bDeferredGBuffer )
+		{
+			DeferredRendering_EndGBufferAndComposite( *this );
+		}
+
+	#ifdef TF_CLIENT_DLL
 		bool bVisionOverride = ( localplayer_visionflags.GetInt() & ( 0x01 ) ); // Pyro-vision Goggles
 
 		if ( g_CurrentViewID == VIEW_MAIN && bVisionOverride && pyro_dof.GetBool() ) // Pyro-vision Goggles
@@ -5541,7 +5548,12 @@ void CBaseWorldView::DrawExecute( float waterHeight, view_id_t viewID, float wat
 	{
 		DrawWorld( waterZAdjust );
 
-#ifdef TF_CLIENT_DLL
+		if ( bDeferredGBuffer )
+		{
+			DeferredRendering_EndGBufferAndComposite( *this );
+		}
+
+	#ifdef TF_CLIENT_DLL
 		bool bVisionOverride = ( localplayer_visionflags.GetInt() & ( 0x01 ) ); // Pyro-vision Goggles
 
 		if ( g_CurrentViewID == VIEW_MAIN && bVisionOverride && pyro_dof.GetBool() ) // Pyro-vision Goggles
