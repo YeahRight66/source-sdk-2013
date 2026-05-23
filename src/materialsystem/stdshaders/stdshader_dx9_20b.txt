@@ -105,6 +105,8 @@ decalbasetimeslightmapalphablendselfillum2_ps2x.fxc
 
 decalmodulate_ps2x.fxc
 
+deferred_combine_ps2x.fxc
+
 depthwrite_ps2x.fxc
 depthwrite_vs20.fxc
 

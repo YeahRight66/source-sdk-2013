@@ -553,13 +553,13 @@ HALF4 main( PS_INPUT i ) : COLOR
 	float dotprod = 0.7+0.25 * dot( worldSpaceNormal, normalize( float3( 1, 2, -.5 ) ) );
 	return FinalOutput( HALF4( dotprod*albedo.xyz, alpha ), 0, PIXEL_FOG_TYPE_NONE, TONEMAP_SCALE_NONE );
 #	else
-	LPREVIEW_PS_OUT ret;
-	ret.color = float4( albedo.xyz,alpha );
-	ret.normal = float4( worldSpaceNormal,alpha );
-	ret.position = float4( i.worldPos_projPosZ.xyz, alpha );
-	ret.flags = float4( 1, 1, 1, alpha );
+		LPREVIEW_PS_OUT ret;
+		ret.color = float4( albedo.xyz,alpha );
+		ret.normal = float4( worldSpaceNormal,alpha );
+		ret.position = float4( i.worldPos_projPosZ.xyz, alpha );
+		ret.flags = float4( saturate( diffuseLighting ), alpha );
 
-	return FinalOutput( ret, 0, PIXEL_FOG_TYPE_NONE, TONEMAP_SCALE_NONE );	
+		return FinalOutput( ret, 0, PIXEL_FOG_TYPE_NONE, TONEMAP_SCALE_NONE );
 #	endif
 #else // == end LIGHTING_PREVIEW ==
 
